@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAS-Islamic Bank of Sindh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg:#060a10; --bg2:#0c1220; --bg3:#111a2c;
+            --card:#14203a; --card2:#192844;
+            --border:#1e3055; --border2:#2a4470;
+            --text:#e4ecf8; --text2:#8aa4c8; --text3:#506888;
+            --emerald:#10b981; --emerald2:#34d399; --emerald-dim:rgba(16,185,129,0.12);
+            --gold:#c8a44e; --gold2:#e8cc6e; --gold-dim:rgba(200,164,78,0.12);
+            --accent:#3b82f6; --accent2:#60a5fa; --accent-dim:rgba(59,130,246,0.12);
+            --danger:#ef4444; --danger-dim:rgba(239,68,68,0.12);
+            --warning:#f59e0b; --warning-dim:rgba(245,158,11,0.12);
+            --success:#10b981; --success-dim:rgba(16,185,129,0.12);
+            --gradient:linear-gradient(135deg,#10b981,#059669);
+            --gradient-gold:linear-gradient(135deg,#c8a44e,#e8cc6e);
+            --gradient-dark:linear-gradient(135deg,#0c1220,#14203a);
+            --shadow:0 4px 24px rgba(0,0,0,0.5);
+            --shadow-lg:0 12px 48px rgba(0,0,0,0.6);
+            --radius:16px; --radius-sm:12px;
+        }
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+        h1,h2,h3,h4{font-family:'Playfair Display',serif;}
+        ::-webkit-scrollbar{width:5px;}
+        ::-webkit-scrollbar-track{background:var(--bg2);}
+        ::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+        ::-webkit-scrollbar-thumb:hover{background:var(--emerald);}
+
+        /* ===== AUTH ===== */
+        .auth-page{min-height:100vh;display:flex;position:relative;overflow:hidden;}
+        .auth-visual{flex:1;background:linear-gradient(160deg,#060a10 0%,#0a1a2a 40%,#0c2a1a 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px;position:relative;overflow:hidden;}
+        .auth-visual::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,0.08),transparent 70%);}
+        .auth-visual::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,78,0.06),transparent 70%);}
+        .auth-brand{text-align:center;position:relative;z-index:1;}
+        .bank-monogram{width:110px;height:110px;border-radius:28px;background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(200,164,78,0.1));border:2px solid rgba(200,164,78,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;font-family:'Playfair Display',serif;font-size:34px;font-weight:900;color:var(--gold);backdrop-filter:blur(10px);position:relative;}
+        .bank-monogram::after{content:'';position:absolute;inset:-4px;border-radius:32px;background:linear-gradient(135deg,rgba(16,185,129,0.2),rgba(200,164,78,0.15));z-index:-1;filter:blur(12px);}
+        .auth-brand h1{font-size:30px;color:#fff;margin-bottom:6px;line-height:1.2;}
+        .auth-brand h1 span{color:var(--gold);}
+        .auth-brand p{color:var(--text2);font-size:14px;max-width:400px;line-height:1.8;margin:0 auto;}
+        .auth-features{margin-top:44px;display:flex;flex-direction:column;gap:16px;position:relative;z-index:1;}
+        .auth-feat{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,0.7);font-size:14px;}
+        .auth-feat i{width:40px;height:40px;border-radius:12px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.15);display:flex;align-items:center;justify-content:center;color:var(--emerald);font-size:15px;}
+        .auth-contact{margin-top:48px;display:flex;gap:12px;position:relative;z-index:1;}
+        .auth-contact a{display:flex;align-items:center;gap:8px;padding:10px 20px;border-radius:12px;text-decoration:none;font-size:13px;font-weight:600;transition:all 0.3s;}
+        .auth-contact .wa-btn{background:rgba(37,211,102,0.12);border:1px solid rgba(37,211,102,0.25);color:#25D366;}
+        .auth-contact .wa-btn:hover{background:#25D366;color:#000;}
+        .auth-contact .em-btn{background:var(--accent-dim);border:1px solid var(--border);color:var(--accent2);}
+        .auth-contact .em-btn:hover{background:var(--accent);color:#fff;}
+
+        .auth-form-side{flex:0 0 520px;background:var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px;border-left:1px solid var(--border);overflow-y:auto;}
+        .auth-form{width:100%;max-width:400px;}
+        .auth-form h2{font-size:24px;font-weight:800;margin-bottom:6px;}
+        .auth-form p{color:var(--text3);font-size:14px;margin-bottom:28px;}
+        .form-group{margin-bottom:18px;}
+        .form-group label{display:block;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:7px;text-transform:uppercase;letter-spacing:0.5px;}
+        .form-input{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:14px;outline:none;transition:all 0.3s;font-family:'Inter',sans-serif;}
+        .form-input:focus{border-color:var(--emerald);box-shadow:0 0 0 3px var(--emerald-dim);}
+        .form-input::placeholder{color:var(--text3);}
+        select.form-input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23506888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+        .btn-primary{width:100%;padding:15px;border-radius:12px;border:none;background:var(--gradient);color:#fff;font-weight:700;font-size:15px;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(16,185,129,0.3);}
+        .btn-gold{background:var(--gradient-gold);color:#000;}
+        .btn-gold:hover{box-shadow:0 8px 25px rgba(200,164,78,0.3);}
+        .btn-outline{width:100%;padding:13px;border-radius:12px;border:2px solid var(--border);background:transparent;color:var(--text2);font-weight:600;font-size:14px;cursor:pointer;transition:all 0.3s;font-family:'Inter',sans-serif;}
+        .btn-outline:hover{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-dim);}
+        .auth-switch{text-align:center;margin-top:20px;font-size:13px;color:var(--text3);}
+        .auth-switch span{color:var(--emerald);cursor:pointer;font-weight:600;}
+        .auth-switch span:hover{text-decoration:underline;}
+        .auth-hint{margin-top:20px;padding:14px;border-radius:10px;background:var(--accent-dim);border:1px solid var(--border);font-size:12px;color:var(--text2);line-height:1.8;}
+        .auth-hint strong{color:var(--accent);}
+        .form-hidden{display:none;}
+
+        /* ===== DASHBOARD ===== */
+        .dashboard{display:none;min-height:100vh;}
+        .dashboard.active{display:flex;}
+
+        /* Sidebar */
+        .sidebar{width:270px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:50;transition:transform 0.3s;}
+        .sidebar-brand{padding:22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+        .sidebar-mono{width:44px;height:44px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:16px;font-weight:900;color:#fff;flex-shrink:0;}
+        .sidebar-brand div h3{font-size:14px;font-weight:700;color:var(--text);line-height:1.2;}
+        .sidebar-brand div span{font-size:10px;color:var(--gold);letter-spacing:0.5px;}
+        .sidebar-nav{flex:1;overflow-y:auto;padding:14px 10px;}
+        .nav-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;padding:14px 14px 8px;margin-top:6px;}
+        .nav-item{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:10px;color:var(--text2);cursor:pointer;transition:all 0.2s;font-size:14px;font-weight:500;margin-bottom:2px;}
+        .nav-item:hover{background:var(--bg3);color:var(--text);}
+        .nav-item.active{background:var(--emerald-dim);color:var(--emerald);border:1px solid rgba(16,185,129,0.15);}
+        .nav-item i{width:20px;text-align:center;font-size:15px;}
+        .sidebar-contact{padding:14px 18px;border-top:1px solid var(--border);}
+        .sidebar-contact-label{font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+        .contact-btns{display:flex;gap:8px;margin-bottom:14px;}
+        .contact-btns a{flex:1;padding:10px;border-radius:10px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;transition:all 0.2s;}
+        .c-wa{background:rgba(37,211,102,0.1);border:1px solid rgba(37,211,102,0.2);color:#25D366;}
+        .c-wa:hover{background:#25D366;color:#000;}
+        .c-em{background:var(--accent-dim);border:1px solid var(--border);color:var(--accent2);}
+        .c-em:hover{background:var(--accent);color:#fff;}
+        .sidebar-footer{padding:16px 18px;border-top:1px solid var(--border);}
+        .sidebar-user{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+        .user-av{width:40px;height:40px;border-radius:10px;background:var(--gradient-gold);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;}
+        .sidebar-user div p{font-size:13px;font-weight:600;}
+        .sidebar-user div span{font-size:11px;color:var(--text3);}
+        .btn-logout{width:100%;padding:10px;border-radius:10px;border:1px solid var(--danger);background:var(--danger-dim);color:var(--danger);font-weight:600;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;}
+        .btn-logout:hover{background:var(--danger);color:#fff;}
+
+        /* Main */
+        .main-content{margin-left:270px;flex:1;min-height:100vh;display:flex;flex-direction:column;}
+        .top-bar{padding:14px 28px;border-bottom:1px solid var(--border);background:rgba(12,18,32,0.9);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+        .top-bar h2{font-size:18px;font-weight:700;}
+        .top-bar h2 span{color:var(--gold);}
+        .top-bar-right{display:flex;align-items:center;gap:10px;}
+        .top-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all 0.2s;position:relative;}
+        .top-btn:hover{border-color:var(--emerald);color:var(--emerald);}
+        .notif-dot{position:absolute;top:6px;right:6px;width:7px;height:7px;background:var(--danger);border-radius:50%;}
+        .mobile-menu{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+        .page-content{flex:1;padding:28px;}
+        .page{display:none;animation:pageIn 0.4s ease;}
+        .page.active{display:block;}
+        @keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+        /* Balance Card */
+        .balance-card{background:linear-gradient(135deg,#0a2a1a 0%,#0c3a22 40%,#0e4a2a 100%);border:1px solid rgba(16,185,129,0.2);border-radius:20px;padding:32px;position:relative;overflow:hidden;margin-bottom:24px;}
+        .balance-card::before{content:'';position:absolute;top:-50%;right:-20%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,0.1),transparent 70%);}
+        .balance-card::after{content:'';position:absolute;bottom:-40%;left:-10%;width:250px;height:250px;border-radius:50%;background:radial-gradient(circle,rgba(200,164,78,0.06),transparent 70%);}
+        .balance-card .bc-label{font-size:13px;color:var(--text2);margin-bottom:6px;position:relative;z-index:1;}
+        .balance-card .bc-amount{font-size:40px;font-weight:900;color:var(--emerald);margin-bottom:4px;position:relative;z-index:1;font-family:'Playfair Display',serif;}
+        .balance-card .bc-acct{font-size:13px;color:var(--text3);position:relative;z-index:1;}
+        .balance-card .bc-type{position:absolute;top:28px;right:28px;padding:6px 14px;border-radius:20px;background:var(--gold-dim);color:var(--gold);font-size:12px;font-weight:600;z-index:1;}
+
+        /* Stats */
+        .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px;}
+        .stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;transition:all 0.3s;position:relative;overflow:hidden;}
+        .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+        .stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+        .sc-green::after{background:var(--emerald);}
+        .sc-gold::after{background:var(--gradient-gold);}
+        .sc-blue::after{background:var(--accent);}
+        .sc-red::after{background:var(--danger);}
+        .stat-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;}
+        .si-green{background:var(--emerald-dim);color:var(--emerald);}
+        .si-gold{background:var(--gold-dim);color:var(--gold);}
+        .si-blue{background:var(--accent-dim);color:var(--accent);}
+        .si-red{background:var(--danger-dim);color:var(--danger);}
+        .stat-val{font-size:24px;font-weight:800;margin-bottom:3px;}
+        .stat-label{font-size:12px;color:var(--text3);}
+
+        /* Table */
+        .data-table{width:100%;border-collapse:separate;border-spacing:0;}
+        .data-table th{text-align:left;padding:12px 16px;font-size:11px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border);background:var(--bg3);}
+        .data-table th:first-child{border-radius:10px 0 0 0;}
+        .data-table th:last-child{border-radius:0 10px 0 0;}
+        .data-table td{padding:12px 16px;border-bottom:1px solid rgba(30,48,85,0.4);font-size:13px;}
+        .data-table tr:hover td{background:rgba(16,185,129,0.03);}
+        .status{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;display:inline-block;}
+        .st-active{background:var(--success-dim);color:var(--success);}
+        .st-frozen{background:var(--danger-dim);color:var(--danger);}
+        .st-deposit{background:var(--success-dim);color:var(--success);}
+        .st-withdraw{background:var(--danger-dim);color:var(--danger);}
+        .st-savings{background:var(--emerald-dim);color:var(--emerald);}
+        .st-current{background:var(--gold-dim);color:var(--gold);}
+        .st-islamic{background:var(--accent-dim);color:var(--accent);}
+
+        /* Info Card */
+        .info-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+        .ic-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+        .ic-header h3{font-size:16px;font-weight:700;}
+        .ic-body{padding:22px;}
+
+        /* Profile */
+        .profile-header{display:flex;gap:24px;align-items:center;margin-bottom:24px;flex-wrap:wrap;}
+        .profile-av{width:80px;height:80px;border-radius:20px;background:var(--gradient-gold);color:#000;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;font-family:'Playfair Display',serif;flex-shrink:0;}
+        .profile-info h2{font-size:22px;font-weight:800;margin-bottom:4px;}
+        .profile-info .dept{color:var(--gold);font-weight:600;font-size:13px;margin-bottom:3px;}
+        .profile-info .roll{color:var(--text3);font-size:12px;}
+        .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+        .pg-item{background:var(--bg3);border-radius:12px;padding:14px;}
+        .pg-item .pg-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+        .pg-item .pg-val{font-size:14px;font-weight:600;}
+
+        /* Quick Actions */
+        .quick-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:24px;}
+        .qa-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;cursor:pointer;transition:all 0.3s;text-align:center;}
+        .qa-card:hover{transform:translateY(-3px);border-color:var(--emerald);box-shadow:0 8px 30px rgba(0,0,0,0.3);}
+        .qa-card i{font-size:24px;margin-bottom:10px;display:block;}
+        .qa-card span{font-size:13px;font-weight:600;}
+
+        /* Modal */
+        .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px;}
+        .modal-overlay.active{display:flex;}
+        .modal-box{background:var(--card);border:1px solid var(--border);border-radius:20px;max-width:500px;width:100%;padding:32px;position:relative;animation:modalIn 0.3s ease;}
+        @keyframes modalIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+        .modal-close{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+        .modal-close:hover{background:var(--danger);color:#fff;border-color:var(--danger);}
+        .modal-box h3{font-size:20px;font-weight:700;margin-bottom:20px;}
+
+        /* Toast */
+        .toast-container{position:fixed;top:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
+        .toast{padding:14px 20px;border-radius:12px;font-weight:500;font-size:14px;animation:slideIn 0.4s ease;min-width:280px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-lg);}
+        .toast-success{background:#0a2a1a;border:1px solid var(--border);color:var(--emerald);}
+        .toast-error{background:#2a0a0a;border:1px solid var(--border);color:var(--danger);}
+        .toast-info{background:#0a1a2a;border:1px solid var(--border);color:var(--accent);}
+        @keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+        @keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(100%);opacity:0}}
+
+        /* Footer */
+        .footer{background:var(--bg2);border-top:1px solid var(--border);padding:32px 28px;margin-top:40px;}
+        .footer-inner{max-width:1320px;margin:auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;}
+        .footer h4{font-size:14px;font-weight:700;margin-bottom:14px;color:var(--text);}
+        .footer p,.footer a{font-size:12px;color:var(--text2);line-height:2;text-decoration:none;display:block;}
+        .footer a:hover{color:var(--emerald);}
+        .footer-bottom{max-width:1320px;margin:24px auto 0;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--text3);flex-wrap:wrap;gap:12px;}
+        .footer-socials{display:flex;gap:10px;}
+        .footer-socials a{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);transition:all 0.2s;font-size:13px;}
+        .footer-socials a:hover{border-color:var(--emerald);color:var(--emerald);background:var(--emerald-dim);}
+
+        /* Responsive */
+        @media(max-width:1024px){
+            .auth-visual{display:none;}
+            .auth-form-side{flex:1;border:none;}
+            .footer-inner{grid-template-columns:1fr 1fr;}
+        }
+        @media(max-width:768px){
+            .sidebar{transform:translateX(-100%);}
+            .sidebar.open{transform:translateX(0);}
+            .mobile-menu{display:block;}
+            .main-content{margin-left:0;}
+            .page-content{padding:20px 14px;}
+            .profile-header{flex-direction:column;text-align:center;}
+            .profile-grid{grid-template-columns:1fr;}
+            .stats-grid{grid-template-columns:1fr 1fr;}
+            .form-row{grid-template-columns:1fr;}
+            .balance-card .bc-amount{font-size:28px;}
+            .quick-actions{grid-template-columns:1fr 1fr;}
+            .footer-inner{grid-template-columns:1fr;}
+            .footer-bottom{flex-direction:column;text-align:center;}
+            .mobile-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:45;}
+            .mobile-overlay.active{display:block;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="toast-container" id="toastContainer"></div>
+<div class="mobile-overlay" id="mobileOverlay" onclick="closeSidebar()"></div>
+
+<!-- ===== AUTH PAGE ===== -->
+<div class="auth-page" id="authPage">
+    <div class="auth-visual">
+        <div class="auth-brand">
+            <div class="bank-monogram">SAS</div>
+            <h1>SAS-Islamic Bank <span>of Sindh</span></h1>
+            <p>Shariah-Compliant Banking — Your trusted partner in ethical and modern financial solutions since 1985.</p>
+            <div class="auth-features">
+                <div class="auth-feat"><i class="fas fa-shield-halved"></i> 100% Shariah-Compliant Banking</div>
+                <div class="auth-feat"><i class="fas fa-coins"></i> Islamic Savings & Current Accounts</div>
+                <div class="auth-feat"><i class="fas fa-chart-line"></i> Real-time Transaction Tracking</div>
+                <div class="auth-feat"><i class="fas fa-mobile-screen"></i> Secure Digital Banking Portal</div>
+            </div>
+            <div class="auth-contact">
+                <a href="https://wa.me/923202307745" target="_blank" class="wa-btn"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="mailto:syedaleemshah110@gmail.com" target="_blank" class="em-btn"><i class="fas fa-envelope"></i> Email Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="auth-form-side">
+        <div class="auth-form">
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your banking portal</p>
+                <div class="form-group">
+                    <label>Account Number / ID</label>
+                    <input type="text" class="form-input" id="loginAcc" placeholder="e.g. SAS-10001" value="SAS-10001">
+                </div>
+                <div class="form-group">
+                    <label>Password / PIN</label>
+                    <input type="password" class="form-input" id="loginPass" placeholder="Enter your PIN" value="1234">
+                </div>
+                <button class="btn-primary" onclick="handleLogin()"><i class="fas fa-sign-in-alt"></i> Sign In</button>
+                <div class="auth-switch">Don't have an account? <span onclick="showSignup()">Create Account</span></div>
+                <div class="auth-hint">
+                    <strong>Demo Credentials:</strong><br>
+                    User: <strong>SAS-10001</strong> / PIN: <strong>1234</strong><br>
+                    Admin: <strong>ADMIN</strong> / PIN: <strong>admin</strong>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="form-hidden">
+                <h2>Create Account</h2>
+                <p>Open your Islamic banking account</p>
+                <div class="form-row">
+                    <div class="form-group"><label>First Name</label><input type="text" class="form-input" id="regFirst" placeholder="Syed" value="Syed Aleem"></div>
+                    <div class="form-group"><label>Last Name</label><input type="text" class="form-input" id="regLast" placeholder="Shah" value="Shah"></div>
+                </div>
+                <div class="form-group"><label>Father's Name</label><input type="text" class="form-input" id="regFather" placeholder="Syed Ghulam Mustafa Shah"></div>
+                <div class="form-group"><label>Email</label><input type="email" class="form-input" id="regEmail" placeholder="syedaleemshah110@gmail.com" value="syedaleemshah110@gmail.com"></div>
+                <div class="form-group"><label>Phone</label><input type="tel" class="form-input" id="regPhone" placeholder="+92 320 2307745" value="+92 320 2307745"></div>
+                <div class="form-group"><label>CNIC Number</label><input type="text" class="form-input" id="regCnic" placeholder="41302-6899732-7"></div>
+                <div class="form-row">
+                    <div class="form-group"><label>Account Type</label><select class="form-input" id="regType"><option value="savings">Savings (Islamic)</option><option value="current">Current (Islamic)</option></select></div>
+                    <div class="form-group"><label>Initial Deposit (Rs.)</label><input type="number" class="form-input" id="regDeposit" placeholder="Min 500" min="500"></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Create PIN</label><input type="password" class="form-input" id="regPin" placeholder="4-digit PIN"></div>
+                    <div class="form-group"><label>Confirm PIN</label><input type="password" class="form-input" id="regPin2" placeholder="Re-enter PIN"></div>
+                </div>
+                <button class="btn-primary btn-gold" onclick="handleSignup()"><i class="fas fa-user-plus"></i> Open Account</button>
+                <div class="auth-switch">Already have an account? <span onclick="showLogin()">Sign In</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div class="dashboard" id="dashboard">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="sidebar-mono">SAS</div>
+            <div><h3>SAS-Islamic Bank</h3><span>Bank of Sindh</span></div>
+        </div>
+        <div class="sidebar-nav" id="sidebarNav"></div>
+        <div class="sidebar-contact">
+            <div class="sidebar-contact-label">Contact & Support</div>
+            <div class="contact-btns">
+                <a href="https://wa.me/923202307745" target="_blank" class="c-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="mailto:syedaleemshah110@gmail.com" target="_blank" class="c-em"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-av" id="userAv">U</div>
+                <div><p id="userName">User</p><span id="userRole">Customer</span></div>
+            </div>
+            <button class="btn-logout" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="top-bar">
+            <div style="display:flex;align-items:center;gap:12px">
+                <button class="mobile-menu" onclick="openSidebar()"><i class="fas fa-bars"></i></button>
+                <h2>SAS-Islamic Bank <span>of Sindh</span></h2>
+            </div>
+            <div class="top-bar-right">
+                <button class="top-btn"><i class="fas fa-bell"></i><div class="notif-dot"></div></button>
+                <button class="top-btn" onclick="openSidebar()"><i class="fas fa-headset"></i></button>
+            </div>
+        </div>
+        <div class="page-content" id="pageContent"></div>
+        <footer class="footer">
+            <div class="footer-inner">
+                <div><h4><i class="fas fa-landmark" style="color:var(--gold)"></i> SAS-Islamic Bank of Sindh</h4><p>Your trusted Shariah-compliant banking partner. Providing ethical financial solutions with modern convenience.</p></div>
+                <div><h4>Banking</h4><a href="#">Savings Account</a><a href="#">Current Account</a><a href="#">Islamic Financing</a></div>
+                <div><h4>Support</h4><a href="https://wa.me/923202307745"><i class="fab fa-whatsapp"></i> WhatsApp</a><a href="mailto:syedaleemshah110@gmail.com"><i class="fas fa-envelope"></i> Email</a><a href="923202307745">Helpline</a></div>
+                <div><h4>Legal</h4><a href="#">Terms & Conditions</a><a href="#">Privacy Policy</a><a href="#">Shariah Board</a></div>
+            </div>
+            <div class="footer-bottom">
+                <span><h3>© 2024 SAS-Islamic Bank of Sindh</h3> <br><hr><h3>CREATED BY - Syed Aleem Shah</h3></span>
+                <div class="footer-socials"><a href="https://wa.me/923202307745"><i class="fab fa-whatsapp"></i></a><a href="mailto:syedaleemshah110@gmail.com"><i class="fas fa-envelope"></i></a><a href="https://www.instagram.com/aleemshah_110?igsh=MWtoNjd4ZGo5NmZzMg=="><i class="fab fa-instagram"></i></a><a href="https://youtube.com/@aleemshah_110?si=UGV9QozASvAfTu3J"><i class="fab fa-youtube"></i></a></div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box" id="modalBox"></div>
+</div>
+
+<script>
+// ==================== DATA ====================
+let currentUser = null;
+let currentPage = 'overview';
+
+function load(key, def) { try{return JSON.parse(localStorage.getItem(key))||def}catch(e){return def} }
+function save(key, val) { localStorage.setItem(key, JSON.stringify(val)) }
+
+const DEF_USERS = [
+    {id:'ADM001',accNo:'ADMIN',pin:'admin',firstName:'Admin',lastName:'User',father:'System',email:'syedaleemshah110@gmail.com',phone:'+92 320 2307745',cnic:'00000-0000000-0',role:'admin',createdAt:new Date().toISOString()},
+    {id:'USR001',accNo:'SAS-10001',pin:'1234',firstName:'Syed Aleem',lastName:'Shah',father:'Syed Ghulam Mustafa Shah',email:'syedaleemshah110@gmail.com',phone:'+92 320 2307745',cnic:'41302-6899732-7',role:'user',createdAt:'2023-06-15T00:00:00Z'}
+];
+
+const DEF_ACCOUNTS = [
+    {accNo:'SAS-10001',userId:'USR001',type:'savings',balance:575000,status:'active',createdAt:'2023-06-15T00:00:00Z'}
+];
+
+const DEF_TX = [
+    {id:'TX001',accNo:'SAS-10001',type:'deposit',amount:500000,desc:'Initial Deposit',date:'2023-06-15T10:00:00Z'},
+    {id:'TX002',accNo:'SAS-10001',type:'deposit',amount:150000,desc:'Profit - Islamic Savings',date:'2024-01-01T09:00:00Z'},
+    {id:'TX003',accNo:'SAS-10001',type:'withdraw',amount:50000,desc:'ATM Withdrawal',date:'2024-02-10T14:30:00Z'},
+    {id:'TX004',accNo:'SAS-10001',type:'withdraw',amount:25000,desc:'Utility Bill Payment',date:'2024-03-05T11:00:00Z'}
+];
+
+let users = load('sas_users', DEF_USERS);
+let accounts = load('sas_accounts', DEF_ACCOUNTS);
+let transactions = load('sas_tx', DEF_TX);
+
+function persist() { save('sas_users',users); save('sas_accounts',accounts); save('sas_tx',transactions); }
+
+function genId() { return 'USR'+Date.now().toString().slice(-6)+Math.floor(Math.random()*100); }
+function genAcc() { return 'SAS-'+(10000+accounts.length+Math.floor(Math.random()*100)); }
+function genTx() { return 'TX'+Date.now()+Math.floor(Math.random()*1000); }
+function fmtCur(amt) { return 'Rs. '+Number(amt).toLocaleString('en-PK'); }
+function fmtDate(iso) { const d=new Date(iso); return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}); }
+
+// ==================== AUTH ====================
+function showSignup() { document.getElementById('loginForm').classList.add('form-hidden'); document.getElementById('signupForm').classList.remove('form-hidden'); }
+function showLogin() { document.getElementById('signupForm').classList.add('form-hidden'); document.getElementById('loginForm').classList.remove('form-hidden'); }
+
+function handleLogin() {
+    const accNo = document.getElementById('loginAcc').value.trim();
+    const pin = document.getElementById('loginPass').value;
+    if(!accNo||!pin){showToast('Please enter credentials','error');return;}
+    const user = users.find(u=>u.accNo===accNo&&u.pin===pin);
+    if(!user){showToast('Invalid Account / PIN','error');return;}
+    currentUser = user;
+    showToast('Welcome, '+user.firstName+'!','success');
+    showDashboard();
+}
+
+function handleSignup() {
+    const first=document.getElementById('regFirst').value.trim();
+    const last=document.getElementById('regLast').value.trim();
+    const father=document.getElementById('regFather').value.trim();
+    const email=document.getElementById('regEmail').value.trim();
+    const phone=document.getElementById('regPhone').value.trim();
+    const cnic=document.getElementById('regCnic').value.trim();
+    const type=document.getElementById('regType').value;
+    const deposit=parseFloat(document.getElementById('regDeposit').value);
+    const pin=document.getElementById('regPin').value;
+    const pin2=document.getElementById('regPin2').value;
+
+    if(!first||!last||!email||!pin){showToast('Please fill all required fields','error');return;}
+    if(pin.length<4){showToast('PIN must be at least 4 digits','error');return;}
+    if(pin!==pin2){showToast('PINs do not match','error');return;}
+    if(!deposit||deposit<500){showToast('Minimum initial deposit is Rs. 500','error');return;}
+
+    const accNo = genAcc();
+    const userId = genId();
+
+    users.push({id:userId,accNo,pin,firstName:first,lastName:last,father:father||'N/A',email,phone,cnic:cnic||'N/A',role:'user',createdAt:new Date().toISOString()});
+    accounts.push({accNo,userId,type,balance:deposit,status:'active',createdAt:new Date().toISOString()});
+    transactions.push({id:genTx(),accNo,type:'deposit',amount:deposit,desc:'Initial Deposit',date:new Date().toISOString()});
+    persist();
+
+    showToast('Account created! Your Account No: '+accNo,'success');
+    showLogin();
+    document.getElementById('loginAcc').value = accNo;
+}
+
+function handleLogout() {
+    currentUser=null; currentPage='overview';
+    document.getElementById('dashboard').classList.remove('active');
+    document.getElementById('authPage').style.display='flex';
+    document.getElementById('loginAcc').value=''; document.getElementById('loginPass').value='';
+    showToast('Logged out successfully','info');
+}
+
+function showDashboard() {
+    document.getElementById('authPage').style.display='none';
+    document.getElementById('dashboard').classList.add('active');
+    buildSidebar();
+    navigateTo('overview');
+}
+
+// ==================== SIDEBAR ====================
+function buildSidebar() {
+    const nav=document.getElementById('sidebarNav');
+    const isAdmin=currentUser.role==='admin';
+
+    const userLinks=[
+        {label:'Main',items:[{id:'overview',icon:'fa-th-large',name:'Dashboard'},{id:'profile',icon:'fa-user',name:'My Profile'}]},
+        {label:'Banking',items:[{id:'deposit',icon:'fa-arrow-down',name:'Deposit'},{id:'withdraw',icon:'fa-arrow-up',name:'Withdraw'},{id:'balance',icon:'fa-wallet',name:'Balance Inquiry'},{id:'transactions',icon:'fa-receipt',name:'Transactions'}]},
+    ];
+    const adminLinks=[
+        {label:'Main',items:[{id:'overview',icon:'fa-th-large',name:'Dashboard'},{id:'profile',icon:'fa-user-shield',name:'My Profile'}]},
+        {label:'Management',items:[{id:'admin-accounts',icon:'fa-building-columns',name:'All Accounts'},{id:'admin-users',icon:'fa-users',name:'All Users'},{id:'admin-tx',icon:'fa-receipt',name:'All Transactions'},{id:'admin-create',icon:'fa-plus-circle',name:'Create Account'}]},
+    ];
+
+    const links=isAdmin?adminLinks:userLinks;
+    nav.innerHTML=links.map(g=>`<div class="nav-label">${g.label}</div>${g.items.map(i=>`<div class="nav-item ${currentPage===i.id?'active':''}" onclick="navigateTo('${i.id}')"><i class="fas ${i.icon}"></i>${i.name}</div>`).join('')}`).join('');
+
+    document.getElementById('userAv').textContent=currentUser.firstName[0];
+    document.getElementById('userName').textContent=currentUser.firstName+' '+currentUser.lastName;
+    document.getElementById('userRole').textContent=isAdmin?'Administrator':'Customer • '+currentUser.accNo;
+}
+
+function navigateTo(page) {
+    currentPage=page; buildSidebar(); closeSidebar();
+    document.getElementById('pageContent').innerHTML='<div class="page active">'+getPage(page)+'</div>';
+}
+
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('mobileOverlay').classList.add('active');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('mobileOverlay').classList.remove('active');}
+
+function getUserAccounts(){return accounts.filter(a=>a.userId===currentUser.id||a.accNo===currentUser.accNo);}
+function getUserTx(){const accs=getUserAccounts().map(a=>a.accNo);return transactions.filter(t=>accs.includes(t.accNo)).sort((a,b)=>new Date(b.date)-new Date(a.date));}
+
+// ==================== PAGES ====================
+function getPage(page) {
+    if(currentUser.role==='admin'){
+        switch(page){case 'overview':return adminOverview();case 'profile':return userProfile();case 'admin-accounts':return adminAccounts();case 'admin-users':return adminUsers();case 'admin-tx':return adminTx();case 'admin-create':return adminCreate();default:return adminOverview();}
+    }
+    switch(page){case 'overview':return userOverview();case 'profile':return userProfile();case 'deposit':return depositPage();case 'withdraw':return withdrawPage();case 'balance':return balancePage();case 'transactions':return txPage();default:return userOverview();}
+}
+
+// ===== USER OVERVIEW =====
+function userOverview() {
+    const accs=getUserAccounts(); const totalBal=accs.reduce((s,a)=>s+a.balance,0);
+    const tx=getUserTx(); const deposits=tx.filter(t=>t.type==='deposit'); const withdraws=tx.filter(t=>t.type==='withdraw');
+    return `
+    <div class="balance-card">
+        <div class="bc-type">${accs[0]?.type==='savings'?'Islamic Savings':'Islamic Current'}</div>
+        <div class="bc-label">Total Available Balance</div>
+        <div class="bc-amount">${fmtCur(totalBal)}</div>
+        <div class="bc-acct">Account: ${accs.map(a=>a.accNo).join(', ')} • ${accs.length} Account(s)</div>
+    </div>
+    <div class="quick-actions">
+        <div class="qa-card" onclick="navigateTo('deposit')"><i class="fas fa-arrow-down" style="color:var(--emerald)"></i><span>Deposit</span></div>
+        <div class="qa-card" onclick="navigateTo('withdraw')"><i class="fas fa-arrow-up" style="color:var(--gold)"></i><span>Withdraw</span></div>
+        <div class="qa-card" onclick="navigateTo('balance')"><i class="fas fa-wallet" style="color:var(--accent)"></i><span>Balance</span></div>
+        <div class="qa-card" onclick="navigateTo('transactions')"><i class="fas fa-receipt" style="color:var(--warning)"></i><span>History</span></div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card sc-green"><div class="stat-icon si-green"><i class="fas fa-arrow-down"></i></div><div class="stat-val">${deposits.length}</div><div class="stat-label">Total Deposits</div></div>
+        <div class="stat-card sc-gold"><div class="stat-icon si-gold"><i class="fas fa-arrow-up"></i></div><div class="stat-val">${withdraws.length}</div><div class="stat-label">Total Withdrawals</div></div>
+        <div class="stat-card sc-blue"><div class="stat-icon si-blue"><i class="fas fa-exchange-alt"></i></div><div class="stat-val">${tx.length}</div><div class="stat-label">Total Transactions</div></div>
+        <div class="stat-card sc-red"><div class="stat-icon si-red"><i class="fas fa-file-invoice"></i></div><div class="stat-val">${accs.length}</div><div class="stat-label">Active Accounts</div></div>
+    </div>
+    <div class="info-card"><div class="ic-header"><h3>Recent Transactions</h3></div><div class="ic-body" style="padding:0">${tx.length===0?'<p style="padding:24px;text-align:center;color:var(--text3)">No transactions yet</p>':`<table class="data-table"><thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody>${tx.slice(0,5).map(t=>`<tr><td>${fmtDate(t.date)}</td><td>${t.desc}</td><td><span class="status st-${t.type}">${t.type}</span></td><td style="font-weight:700;color:${t.type==='deposit'?'var(--emerald)':'var(--danger)'}">${t.type==='deposit'?'+':'−'}${fmtCur(t.amount)}</td></tr>`).join('')}</tbody></table>`}</div></div>`;
+}
+
+// ===== DEPOSIT =====
+function depositPage() {
+    const accs=getUserAccounts().filter(a=>a.status==='active');
+    if(!accs.length) return '<div class="info-card"><div class="ic-body" style="text-align:center;padding:48px"><i class="fas fa-wallet" style="font-size:48px;color:var(--text3);margin-bottom:16px"></i><h3>No Active Account</h3><p style="color:var(--text3);margin-top:8px">Please contact the bank to open an account.</p></div></div>';
+    return `
+    <div class="info-card" style="max-width:500px"><div class="ic-header"><h3><i class="fas fa-arrow-down" style="color:var(--emerald);margin-right:8px"></i>Deposit Money</h3></div><div class="ic-body">
+        <div class="form-group"><label>Select Account</label><select class="form-input" id="depAcc">${accs.map(a=>`<option value="${a.accNo}">${a.accNo} — ${a.type} (${fmtCur(a.balance)})</option>`).join('')}</select></div>
+        <div class="form-group"><label>Amount (Rs.)</label><input type="number" class="form-input" id="depAmt" placeholder="Enter amount" min="1"></div>
+        <div class="form-group"><label>Description</label><input type="text" class="form-input" id="depDesc" placeholder="e.g. Cash Deposit, Profit"></div>
+        <button class="btn-primary" onclick="doDeposit()"><i class="fas fa-arrow-down"></i> Deposit Now</button>
+    </div></div>`;
+}
+
+function doDeposit() {
+    const accNo=document.getElementById('depAcc').value;
+    const amt=parseFloat(document.getElementById('depAmt').value);
+    const desc=document.getElementById('depDesc').value.trim()||'Cash Deposit';
+    if(!amt||amt<=0){showToast('Enter valid amount','error');return;}
+    if(amt>10000000){showToast('Max deposit Rs. 10,000,000','error');return;}
+    const acc=accounts.find(a=>a.accNo===accNo);
+    if(!acc){showToast('Account not found','error');return;}
+    acc.balance+=amt;
+    transactions.push({id:genTx(),accNo,type:'deposit',amount:amt,desc,date:new Date().toISOString()});
+    persist(); showToast(fmtCur(amt)+' deposited successfully!','success'); navigateTo('deposit');
+}
+
+// ===== WITHDRAW =====
+function withdrawPage() {
+    const accs=getUserAccounts().filter(a=>a.status==='active');
+    if(!accs.length) return '<div class="info-card"><div class="ic-body" style="text-align:center;padding:48px"><i class="fas fa-wallet" style="font-size:48px;color:var(--text3);margin-bottom:16px"></i><h3>No Active Account</h3></div></div>';
+    return `
+    <div class="info-card" style="max-width:500px"><div class="ic-header"><h3><i class="fas fa-arrow-up" style="color:var(--gold);margin-right:8px"></i>Withdraw Money</h3></div><div class="ic-body">
+        <div class="form-group"><label>Select Account</label><select class="form-input" id="witAcc" onchange="updateWitInfo()">${accs.map(a=>`<option value="${a.accNo}">${a.accNo} — ${a.type} (${fmtCur(a.balance)})</option>`).join('')}</select></div>
+        <div id="witInfo" style="padding:10px 14px;border-radius:10px;background:var(--gold-dim);border:1px solid var(--border);font-size:13px;color:var(--text2);margin-bottom:14px"><i class="fas fa-info-circle" style="color:var(--gold)"></i> Available balance will appear here</div>
+        <div class="form-group"><label>Amount (Rs.)</label><input type="number" class="form-input" id="witAmt" placeholder="Enter amount" min="1"></div>
+        <div class="form-group"><label>Description</label><input type="text" class="form-input" id="witDesc" placeholder="e.g. ATM Withdrawal, Bill Payment"></div>
+        <button class="btn-primary btn-gold" onclick="doWithdraw()"><i class="fas fa-arrow-up"></i> Withdraw Now</button>
+    </div></div>`;
+}
+
+function updateWitInfo() {
+    const acc=accounts.find(a=>a.accNo===document.getElementById('witAcc').value);
+    if(acc) document.getElementById('witInfo').innerHTML=`<i class="fas fa-info-circle" style="color:var(--gold)"></i> Available: <strong style="color:var(--emerald)">${fmtCur(acc.balance)}</strong>`;
+}
+
+function doWithdraw() {
+    const accNo=document.getElementById('witAcc').value;
+    const amt=parseFloat(document.getElementById('witAmt').value);
+    const desc=document.getElementById('witDesc').value.trim()||'Cash Withdrawal';
+    if(!amt||amt<=0){showToast('Enter valid amount','error');return;}
+    const acc=accounts.find(a=>a.accNo===accNo);
+    if(!acc){showToast('Account not found','error');return;}
+    if(amt>acc.balance){showToast('Insufficient balance!','error');return;}
+    acc.balance-=amt;
+    transactions.push({id:genTx(),accNo,type:'withdraw',amount:amt,desc,date:new Date().toISOString()});
+    persist(); showToast(fmtCur(amt)+' withdrawn successfully!','success'); navigateTo('withdraw');
+}
+
+// ===== BALANCE =====
+function balancePage() {
+    const accs=getUserAccounts();
+    return `
+    <div class="stats-grid">${accs.map(a=>`
+        <div class="info-card">
+            <div class="ic-header"><h3>${a.accNo}</h3><span class="status st-${a.type}">${a.type==='savings'?'Islamic Savings':'Islamic Current'}</span></div>
+            <div class="ic-body" style="text-align:center">
+                <div style="font-size:11px;color:var(--text3);margin-bottom:4px">Available Balance</div>
+                <div style="font-size:32px;font-weight:900;color:var(--emerald);margin-bottom:4px">${fmtCur(a.balance)}</div>
+                <span class="status st-${a.status}">${a.status}</span>
+                <div style="font-size:11px;color:var(--text3);margin-top:8px">Opened: ${fmtDate(a.createdAt)}</div>
+            </div>
+        </div>`).join('')}
+    </div>
+    <div class="info-card"><div class="ic-header"><h3>Account Statement Summary</h3></div><div class="ic-body" style="padding:0">
+        <table class="data-table"><thead><tr><th>Account</th><th>Type</th><th>Balance</th><th>Status</th></tr></thead><tbody>
+        ${accs.map(a=>`<tr><td style="font-weight:600">${a.accNo}</td><td><span class="status st-${a.type}">${a.type}</span></td><td style="font-weight:700;color:var(--emerald)">${fmtCur(a.balance)}</td><td><span class="status st-${a.status}">${a.status}</span></td></tr>`).join('')}
+        </tbody></table>
+    </div></div>`;
+}
+
+// ===== TRANSACTIONS =====
+function txPage() {
+    const tx=getUserTx();
+    return `
+    <div class="info-card"><div class="ic-header"><h3>Transaction History</h3><div style="display:flex;gap:8px"><button class="btn-outline" style="width:auto;padding:6px 14px;font-size:12px" onclick="filterTx('all')">All</button><button class="btn-outline" style="width:auto;padding:6px 14px;font-size:12px" onclick="filterTx('deposit')">Deposits</button><button class="btn-outline" style="width:auto;padding:6px 14px;font-size:12px" onclick="filterTx('withdraw')">Withdrawals</button></div></div><div class="ic-body" style="padding:0">
+    <div id="txList">${tx.length===0?'<p style="padding:32px;text-align:center;color:var(--text3)">No transactions found</p>':`<table class="data-table"><thead><tr><th>ID</th><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody>${tx.map(t=>`<tr><td style="font-family:monospace;font-size:11px">${t.id}</td><td>${fmtDate(t.date)}</td><td>${t.desc}</td><td><span class="status st-${t.type}">${t.type}</span></td><td style="font-weight:700;color:${t.type==='deposit'?'var(--emerald)':'var(--danger)'}">${t.type==='deposit'?'+':'−'}${fmtCur(t.amount)}</td></tr>`).join('')}</tbody></table>`}</div>
+    </div></div>`;
+}
+
+function filterTx(type) {
+    let tx=getUserTx();
+    if(type!=='all') tx=tx.filter(t=>t.type===type);
+    const list=document.getElementById('txList');
+    list.innerHTML=tx.length===0?'<p style="padding:32px;text-align:center;color:var(--text3)">No transactions found</p>':`<table class="data-table"><thead><tr><th>ID</th><th>Date</th><th>Description</th><th>Type</th><th>Amount</th></tr></thead><tbody>${tx.map(t=>`<tr><td style="font-family:monospace;font-size:11px">${t.id}</td><td>${fmtDate(t.date)}</td><td>${t.desc}</td><td><span class="status st-${t.type}">${t.type}</span></td><td style="font-weight:700;color:${t.type==='deposit'?'var(--emerald)':'var(--danger)'}">${t.type==='deposit'?'+':'−'}${fmtCur(t.amount)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+// ===== PROFILE =====
+function userProfile() {
+    const u=currentUser; const accs=getUserAccounts();
+    return `
+    <div class="profile-header"><div class="profile-av">${u.firstName[0]}</div><div class="profile-info"><h2>${u.firstName} ${u.lastName}</h2><div class="dept">Account: ${u.accNo}</div><div class="roll">${u.role==='admin'?'Administrator':'Customer'} • Member since ${fmtDate(u.createdAt)}</div></div></div>
+    <div class="profile-grid">
+        <div class="pg-item"><div class="pg-label">Full Name</div><div class="pg-val">${u.firstName} ${u.lastName}</div></div>
+        <div class="pg-item"><div class="pg-label">Account No.</div><div class="pg-val">${u.accNo}</div></div>
+        <div class="pg-item"><div class="pg-label">Father's Name</div><div class="pg-val">${u.father}</div></div>
+        <div class="pg-item"><div class="pg-label">Email</div><div class="pg-val">${u.email}</div></div>
+        <div class="pg-item"><div class="pg-label">Phone</div><div class="pg-val">${u.phone}</div></div>
+        <div class="pg-item"><div class="pg-label">CNIC</div><div class="pg-val">${u.cnic}</div></div>
+        <div class="pg-item"><div class="pg-label">Active Accounts</div><div class="pg-val">${accs.length}</div></div>
+        <div class="pg-item"><div class="pg-label">Total Balance</div><div class="pg-val" style="color:var(--emerald)">${fmtCur(accs.reduce((s,a)=>s+a.balance,0))}</div></div>
+    </div>
+    <div class="info-card" style="margin-top:20px"><div class="ic-header"><h3>Change PIN</h3></div><div class="ic-body">
+        <div class="form-row"><div class="form-group"><label>Current PIN</label><input type="password" class="form-input" id="oldPin" placeholder="Current PIN"></div><div class="form-group"><label>New PIN</label><input type="password" class="form-input" id="newPin" placeholder="New PIN (min 4 digits)"></div></div>
+        <button class="btn-primary" style="width:auto;padding:12px 28px" onclick="changePin()"><i class="fas fa-key"></i> Change PIN</button>
+    </div></div>`;
+}
+
+function changePin() {
+    const old=document.getElementById('oldPin').value;
+    const nP=document.getElementById('newPin').value;
+    if(!old||!nP){showToast('Fill both fields','error');return;}
+    if(old!==currentUser.pin){showToast('Current PIN is incorrect','error');return;}
+    if(nP.length<4){showToast('New PIN must be 4+ digits','error');return;}
+    currentUser.pin=nP;
+    const idx=users.findIndex(u=>u.id===currentUser.id);
+    if(idx>=0)users[idx]=currentUser;
+    persist(); showToast('PIN changed successfully!','success');
+    document.getElementById('oldPin').value=''; document.getElementById('newPin').value='';
+}
+
+// ===== ADMIN PAGES =====
+function adminOverview() {
+    const totalUsers=users.filter(u=>u.role!=='admin').length;
+    const totalAccs=accounts.length;
+    const totalBal=accounts.reduce((s,a)=>s+a.balance,0);
+    const totalDep=transactions.filter(t=>t.type==='deposit').reduce((s,t)=>s+t.amount,0);
+    const totalWit=transactions.filter(t=>t.type==='withdraw').reduce((s,t)=>s+t.amount,0);
+    return `
+    <div class="stats-grid">
+        <div class="stat-card sc-green"><div class="stat-icon si-green"><i class="fas fa-users"></i></div><div class="stat-val">${totalUsers}</div><div class="stat-label">Total Customers</div></div>
+        <div class="stat-card sc-gold"><div class="stat-icon si-gold"><i class="fas fa-building-columns"></i></div><div class="stat-val">${totalAccs}</div><div class="stat-label">Total Accounts</div></div>
+        <div class="stat-card sc-blue"><div class="stat-icon si-blue"><i class="fas fa-coins"></i></div><div class="stat-val">${fmtCur(totalBal)}</div><div class="stat-label">Total Deposits</div></div>
+        <div class="stat-card sc-red"><div class="stat-icon si-red"><i class="fas fa-chart-line"></i></div><div class="stat-val">${fmtCur(totalWit)}</div><div class="stat-label">Total Withdrawals</div></div>
+    </div>
+    <div class="info-card"><div class="ic-header"><h3>Recent Transactions</h3></div><div class="ic-body" style="padding:0;overflow-x:auto">
+        <table class="data-table"><thead><tr><th>ID</th><th>Account</th><th>Type</th><th>Amount</th><th>Description</th><th>Date</th></tr></thead><tbody>
+        ${[...transactions].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,8).map(t=>`<tr><td style="font-family:monospace;font-size:11px">${t.id}</td><td>${t.accNo}</td><td><span class="status st-${t.type}">${t.type}</span></td><td style="font-weight:700;color:${t.type==='deposit'?'var(--emerald)':'var(--danger)'}">${fmtCur(t.amount)}</td><td>${t.desc}</td><td style="font-size:12px">${fmtDate(t.date)}</td></tr>`).join('')}
+        </tbody></table>
+    </div></div>`;
+}
+
+function adminAccounts() {
+    return `<div class="info-card"><div class="ic-header"><h3>All Bank Accounts</h3></div><div class="ic-body" style="padding:0;overflow-x:auto">
+        <table class="data-table"><thead><tr><th>Account No.</th><th>Owner</th><th>Type</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+        ${accounts.map(a=>{const u=users.find(x=>x.id===a.userId||x.accNo===a.accNo);return `<tr><td style="font-weight:700">${a.accNo}</td><td>${u?u.firstName+' '+u.lastName:'Unknown'}</td><td><span class="status st-${a.type}">${a.type}</span></td><td style="font-weight:700;color:var(--emerald)">${fmtCur(a.balance)}</td><td><span class="status st-${a.status}">${a.status}</span></td><td>${a.status==='active'?`<button onclick="toggleAcc('${a.accNo}')" style="padding:5px 12px;border-radius:8px;border:1px solid var(--danger);background:var(--danger-dim);color:var(--danger);font-size:12px;cursor:pointer;font-weight:600;font-family:Inter,sans-serif">Freeze</button>`:`<button onclick="toggleAcc('${a.accNo}')" style="padding:5px 12px;border-radius:8px;border:1px solid var(--emerald);background:var(--emerald-dim);color:var(--emerald);font-size:12px;cursor:pointer;font-weight:600;font-family:Inter,sans-serif">Activate</button>`}</td></tr>`}).join('')}
+        </tbody></table>
+    </div></div>`;
+}
+
+function toggleAcc(accNo) {
+    const acc=accounts.find(a=>a.accNo===accNo);
+    if(!acc)return;
+    acc.status=acc.status==='active'?'frozen':'active';
+    persist(); showToast('Account '+accNo+' is now '+acc.status,acc.status==='active'?'success':'info'); navigateTo('admin-accounts');
+}
+
+function adminUsers() {
+    const cust=users.filter(u=>u.role!=='admin');
+    return `<div class="info-card"><div class="ic-header"><h3>All Customers</h3></div><div class="ic-body" style="padding:0;overflow-x:auto">
+        <table class="data-table"><thead><tr><th>ID</th><th>Name</th><th>Account</th><th>Email</th><th>Phone</th><th>CNIC</th><th>Joined</th></tr></thead><tbody>
+        ${cust.map(u=>`<tr><td style="font-family:monospace;font-size:11px">${u.id}</td><td style="font-weight:600">${u.firstName} ${u.lastName}</td><td>${u.accNo}</td><td>${u.email}</td><td>${u.phone}</td><td>${u.cnic}</td><td style="font-size:12px">${fmtDate(u.createdAt)}</td></tr>`).join('')}
+        </tbody></table>
+    </div></div>`;
+}
+
+function adminTx() {
+    const all=[...transactions].sort((a,b)=>new Date(b.date)-new Date(a.date));
+    return `<div class="info-card"><div class="ic-header"><h3>All Transactions</h3></div><div class="ic-body" style="padding:0;overflow-x:auto">
+        <table class="data-table"><thead><tr><th>ID</th><th>Account</th><th>Type</th><th>Amount</th><th>Description</th><th>Date</th></tr></thead><tbody>
+        ${all.map(t=>`<tr><td style="font-family:monospace;font-size:11px">${t.id}</td><td>${t.accNo}</td><td><span class="status st-${t.type}">${t.type}</span></td><td style="font-weight:700;color:${t.type==='deposit'?'var(--emerald)':'var(--danger)'}">${fmtCur(t.amount)}</td><td>${t.desc}</td><td style="font-size:12px">${fmtDate(t.date)}</td></tr>`).join('')}
+        </tbody></table>
+    </div></div>`;
+}
+
+function adminCreate() {
+    const cust=users.filter(u=>u.role!=='admin');
+    return `<div class="info-card" style="max-width:500px"><div class="ic-header"><h3>Create New Account</h3></div><div class="ic-body">
+        <div class="form-group"><label>Select Customer</label><select class="form-input" id="caUser"><option value="">-- Select --</option>${cust.map(u=>`<option value="${u.id}">${u.firstName} ${u.lastName} (${u.accNo})</option>`).join('')}</select></div>
+        <div class="form-group"><label>Account Type</label><select class="form-input" id="caType"><option value="savings">Islamic Savings</option><option value="current">Islamic Current</option></select></div>
+        <div class="form-group"><label>Initial Deposit (Rs.)</label><input type="number" class="form-input" id="caDep" placeholder="Minimum Rs. 500" min="500"></div>
+        <button class="btn-primary" onclick="doAdminCreate()"><i class="fas fa-plus-circle"></i> Create Account</button>
+    </div></div>`;
+}
+
+function doAdminCreate() {
+    const userId=document.getElementById('caUser').value;
+    const type=document.getElementById('caType').value;
+    const dep=parseFloat(document.getElementById('caDep').value);
+    if(!userId){showToast('Select a customer','error');return;}
+    if(!dep||dep<500){showToast('Min deposit Rs. 500','error');return;}
+    const accNo=genAcc();
+    accounts.push({accNo,userId,type,balance:dep,status:'active',createdAt:new Date().toISOString()});
+    transactions.push({id:genTx(),accNo,type:'deposit',amount:dep,desc:'Initial Deposit',date:new Date().toISOString()});
+    persist(); showToast('Account '+accNo+' created!','success'); navigateTo('admin-create');
+}
+
+// ==================== MODAL ====================
+function closeModal(){document.getElementById('modalOverlay').classList.remove('active');}
+
+// ==================== TOAST =================
+function showToast(msg,type='success') {
+    const c=document.getElementById('toastContainer');
+    const t=document.createElement('div');
+    t.className=`toast toast-${type}`;
+    const icons={success:'fa-check-circle',error:'fa-exclamation-circle',info:'fa-info-circle'};
+    t.innerHTML=`<i class="fas ${icons[type]}"></i><span>${msg}</span>`;
+    c.appendChild(t);
+    setTimeout(()=>{t.style.animation='slideOut 0.3s ease forwards';setTimeout(()=>t.remove(),300);},3000);
+}
+
+// ==================== KEYBOARD ====================
+document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&document.getElementById('authPage').style.display!=='none') handleLogin();
+    if(e.key==='Escape') closeSidebar();
+});
+</script>
+</body>
+</html>
